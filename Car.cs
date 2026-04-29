@@ -1,6 +1,7 @@
 ﻿namespace knightmoves;
 
-public class Car{
+public class Car : IEquatable<Car>
+{
     public string Make {get;}
     public string Model {get;}
 
@@ -9,7 +10,6 @@ public class Car{
         Make = make;
         Model = model;
     }
-}
 
     public bool Equals(Car? other)
     {
