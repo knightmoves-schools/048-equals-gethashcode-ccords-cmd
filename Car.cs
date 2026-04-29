@@ -10,3 +10,29 @@ public class Car{
         Model = model;
     }
 }
+
+    public bool Equals(Car? other)
+    {
+        if (ReferenceEquals(null, other))
+        {
+            return false;
+        }
+
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return Make == other.Make && Model == other.Model;
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return Equals(obj as Car);
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Make, Model);
+    }
+}
